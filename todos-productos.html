@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Todos los perfumes - Ricas Fragancias</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/lujo.css">
+</head>
+<body>
+<div id="carrito">
+    <span id="cerrarCarrito">
+      ✖
+</span>
+
+
+  <h3>Tu Carrito</h3>
+  <ul id="lista-carrito"></ul>
+  <p id="total">Total: 0 Gs</p>
+  <a id="btnComprar" href="#" target="_blank" class="btn-add">Comprar por WhatsApp</a>
+</div>
+<!-- NAV idéntico -->
+<nav>
+  <div class="logo">
+  <img src="img/logoperfu.png" alt="Logo Ricas Fragancias" class="logo-img">
+  Ricas Fragancias
+</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <ul id="menu">
+   <li><a href="index.html">Inicio</a></li>
+   <li><a href="index.html#ofertas" class="ofertas-link">Ofertas</a></li> 
+<li><a href="todos-productos.html">Productos</a></li>
+<li><a href="index.html#nosotros">Nosotros</a></li>
+<li><a href="index.html#contacto">Contacto</a></li>
+<li><a href="index.html#ubicacion">Ubicación</a></li>
+  <li>
+  <div class="carrito-icono" onclick="toggleCarrito()">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span id="contadorCarrito">0</span>
+  </div>
+</li>
+  </ul>
+</nav>
+<section class="productos-titulo">
+    <h2>Productos Disponibles</h2>
+</section>
+<section class="filtros">
+  <input type="text" id="buscar" placeholder="Buscar perfume..." onkeyup="filtrarProductos()">
+  <select id="ordenPrecio" onchange="filtrarProductos()">
+    <option value="">Ordenar por precio</option>
+    <option value="asc">Más barato primero</option>
+    <option value="desc">Más caro primero</option>
+  </select>
+
+  <select id="categoria" onchange="filtrarProductos()">
+    <option value="">Todos</option>
+    <option value="Hombre">Hombre</option>
+    <option value="Mujer">Mujer</option>
+    <option value="Unisex">Unisex</option>
+  </select>
+</section>
+
+<section class="productos" id="productos">
+  <div class="card" data-nombre="asad lattafa" data-precio="50000" data-categoria="Hombre">
+    <img src="img/asad lattafa 100ml.jpg" alt="asad lattafa" loading="lazy">
+    <h3>asad lattafa</h3>
+    <p>50.000 Gs</p>
+    <button class="btn-add" onclick="agregar('asad lattafa',50000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('asad lattafa','Aromas: Oud, Ámbar, Almizcle. Notas intensas y amaderadas, ideal para ocasiones elegantes.')">Descripción</button>
+  </div>
+
+  <div class="card" data-nombre="emaan lattafa Musk" data-precio="100000" data-categoria="Hombre">
+    <img src="img/emaan lattafa 100ml.jpg" alt="emaan lattafa Musk" loading="lazy">
+    <h3>emaan lattafa Musk</h3>
+    <p>100.000 Gs</p>
+    <button class="btn-add" onclick="agregar('emaan lattafa Musk',100000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('emaan lattafa Musk','Aromas: Almizcle dorado, flores blancas, notas cítricas. Perfume femenino, elegante y sofisticado.')">Descripción</button>
+  </div>
+
+  <div class="card" data-nombre="fakhar rose lattafa Oud" data-precio="75000" data-categoria="Mujer">
+    <img src="img/fakhar rose lattafa 100ml.jpg" alt="fakhar rose lattafa Oud" loading="lazy">
+    <h3>fakhar rose lattafa Oud</h3>
+    <p>75.000 Gs</p>
+    <button class="btn-add" onclick="agregar('fakhar rose lattafa Oud',75000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('fakhar rose lattafa Oud','Aromas: Ámbar, Oud, notas amaderadas y dulces. Perfume unisex, cálido y envolvente.')">Descripción</button>
+  </div>
+
+  <div class="card" data-nombre="yara rosado lattafa Musk" data-precio="120000" data-categoria="Mujer">
+    <img src="img/yara rosado lattafa.jpg" alt="yara rosado lattafa Musk" loading="lazy">
+    <h3>yara rosado lattafa Musk</h3>
+    <p>120.000 Gs</p>
+    <button class="btn-add" onclick="agregar('yara rosado lattafa Musk',120000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('yara rosado lattafa Musk','Aromas: Almizcle, notas amaderadas y especiadas. Perfume masculino intenso y sofisticado.')">Descripción</button>
+  </div>
+  <div class="card" data-nombre="sakeena lattafa" data-precio="50000" data-categoria="Mujer">
+    <img src="img/sakeena lattafa.jpg" alt="sakeena lattafa" loading="lazy">
+    <h3>sakeena lattafa</h3>
+    <p>50.000 Gs</p>
+    <button class="btn-add" onclick="agregar('sakeena lattafa',50000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('sakeena lattafa','Aromas: Oud, Ámbar, Almizcle. Notas intensas y amaderadas, ideal para ocasiones elegantes.')">Descripción</button>
+  </div>
+
+  <div class="card" data-nombre="sublime lattafa Musk" data-precio="100000" data-categoria="Unisex">
+    <img src="img/sublime lattafa 100ml.jpg" alt="sublime lattafa Musk" loading="lazy">
+    <h3>sublime lattafa Musk</h3>
+    <p>100.000 Gs</p>
+    <button class="btn-add" onclick="agregar('sublime lattafa Musk',100000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('sublime lattafa Musk','Aromas: Almizcle dorado, flores blancas, notas cítricas. Perfume femenino, elegante y sofisticado.')">Descripción</button>
+  </div>
+
+  <div class="card" data-nombre="asad zanzibar lattafa" data-precio="75000" data-categoria="Unisex">
+    <img src="img/asad zanzibar lattafa 100ml.jpg" alt="asad zanzibar lattafa" loading="lazy">
+    <h3>asad zanzibar lattafa</h3>
+    <p>75.000 Gs</p>
+    <button class="btn-add" onclick="agregar('asad zanzibar lattafa',75000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('asad zanzibar lattafa','Aromas: Ámbar, Oud, notas amaderadas y dulces. Perfume unisex, cálido y envolvente.')">Descripción</button>
+  </div>
+
+  <div class="card" data-nombre="yara tous lattafa" data-precio="120000" data-categoria="Unisex">
+    <img src="img/yara tous lattafa 100ml.jpg" alt="yara tous lattafa" loading="lazy">
+    <h3>yara tous lattafa</h3>
+    <p>120.000 Gs</p>
+    <button class="btn-add" onclick="agregar('yara tous lattafa',120000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('yara tous lattafa','Aromas: Almizcle, notas amaderadas y especiadas. Perfume masculino intenso y sofisticado.')">Descripción</button>
+  </div>
+  <div class="card" data-nombre="philos pura" data-precio="50000" data-categoria="Hombre">
+    <img src="img/philos pura 100ml.jpg" alt="philos pura" loading="lazy">
+    <h3>philos pura</h3>
+    <p>50.000 Gs</p>
+    <button class="btn-add" onclick="agregar('philos pura',50000)">Añadir</button>
+    <button class="btn-add" onclick="abrirModal('philos pura','Aromas: Oud, Ámbar, Almizcle. Notas intensas y amaderadas, ideal para ocasiones elegantes.')">Descripción</button>
+  </div>
+
+  
+</section>
+
+<a class="whatsapp-fijo" href="https://wa.me/595000000000" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+<section class="contacto" id="contacto">
+<h2>Contacto</h2>
+
+<p>📍 Paraguay</p>
+<p>📞 +595 000 000 000</p>
+
+<div class="redes">
+  <a href="https://instagram.com" target="_blank">
+    <img src="img/ins.jpeg" alt="Instagram">Instagram
+  </a>
+  <a href="https://facebook.com" target="_blank">
+    <img src="img/facebook.jpeg" alt="Facebook">Facebook
+  </a>
+</div>
+
+
+<script>
+let total = 0;
+let mensaje = "";
+let cantidad = 0;
+
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function toggleCarrito(){
+  let c = document.getElementById("carrito");
+  c.style.display = c.style.display === "block" ? "none" : "block";
+}
+function agregar(nombre, precio) {
+    // Leer carrito existente del localStorage
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    // Agregar el nuevo producto
+    carrito.push({ nombre, precio });
+
+    // Guardar carrito actualizado en localStorage
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    // Actualizar total y lista visual
+    actualizarCarrito();
+
+    // Mostrar mensaje de añadido
+    const mensaje = document.getElementById("mensaje-agregado");
+    mensaje.style.display = "block";
+    // Ocultar mensaje después de 2 segundos
+    setTimeout(() => {
+        mensaje.style.display = "none";
+    }, 3000);
+}
+
+
+
+function actualizarCarrito() {
+    const lista = document.getElementById("lista-carrito");
+    lista.innerHTML = "";
+
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    let total = 0;
+
+    carrito.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span>${item.nombre}</span>
+            <span>${Number(item.precio).toLocaleString('es-PY')} Gs</span>
+            <button onclick="eliminarDelCarrito(${index})">✖</button>
+        `;
+        lista.appendChild(li);
+        total += parseInt(item.precio);
+    });
+
+    document.getElementById("total").textContent = "Total: " + total.toLocaleString("es-PY") + " Gs";
+
+    // Actualizar enlace de WhatsApp
+    let mensaje = carrito.map(p => `- ${p.nombre} (${p.precio} Gs)`).join('%0A');
+    document.getElementById("btnComprar").href =
+        `https://wa.me/595000000000?text=Hola quiero comprar:%0A${mensaje}%0ATotal: ${total} Gs`;
+
+    // Actualizar contador
+    const contador = document.getElementById("contadorCarrito");
+    contador.textContent = carrito.length;
+    contador.style.display = carrito.length > 0 ? "block" : "none";
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    actualizarCarrito();
+});
+function eliminarDelCarrito(index) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    carrito.splice(index, 1); // Eliminar el producto por índice
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    actualizarCarrito();
+}
+
+
+function actualizarContador(){
+  const contador = document.getElementById("contadorCarrito");
+  contador.textContent = cantidad;
+  contador.style.display = cantidad > 0 ? "block" : "none";
+}
+
+// Guardar todos los productos originales al cargar
+const productosOriginales = Array.from(document.querySelectorAll(".productos .card"));
+
+function filtrarProductos() {
+  const busqueda = document.getElementById("buscar").value.toLowerCase();
+  const orden = document.getElementById("ordenPrecio").value;
+  const categoria = document.getElementById("categoria").value;
+
+  const contenedor = document.querySelector(".productos");
+  contenedor.innerHTML = ""; // Limpiar contenedor
+
+  let filtrados = productosOriginales.filter(card => {
+    const nombre = card.dataset.nombre.toLowerCase();
+    const cat = card.dataset.categoria;
+    return nombre.includes(busqueda) && (categoria === "" || categoria === cat);
+  });
+
+  // Ordenar por precio
+  filtrados.sort((a, b) => {
+    const precioA = parseInt(a.dataset.precio);
+    const precioB = parseInt(b.dataset.precio);
+    if (orden === "asc") return precioA - precioB;
+    if (orden === "desc") return precioB - precioA;
+    return 0;
+  });
+
+  if(filtrados.length === 0) {
+    contenedor.innerHTML = `<p>No hay productos que coincidan con tu búsqueda.</p>`;
+  } else {
+    filtrados.forEach(card => contenedor.appendChild(card));
+  }
+}
+
+function abrirModal(titulo, descripcion){
+  document.getElementById("modal-titulo").textContent = titulo;
+  document.getElementById("modal-descripcion").textContent = descripcion;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function cerrarModal(){
+  document.getElementById("modal").style.display = "none";
+}
+document.getElementById("cerrarCarrito").addEventListener("click", function(){
+    document.getElementById("carrito").style.display = "none";
+});
+
+</script>
+
+
+<div id="modal" style="display:none">
+  <div class="caja">
+    <span class="cerrar" onclick="cerrarModal()">✖</span>
+    <h3 id="modal-titulo"></h3>
+    <p id="modal-descripcion"></p>
+  </div>
+</div>
+
+<!-- Mensaje de producto añadido -->
+<div id="mensaje-agregado" class="aviso" style="display:none">
+    Producto añadido al carrito
+</div>
+
+<script src="js/lujo.js"></script>
+</body>
+</html>
